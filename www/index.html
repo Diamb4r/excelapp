@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Avancé - Guide Complet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Excel Avancé</h1>
+            <p>Maîtrisez les fonctionnalités avancées d'Excel pour l'analyse de données</p>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-links">
+                <a href="#ch1">Ch. 1: Introduction</a>
+                <a href="#ch2">Ch. 2: Fonctions Conditionnelles</a>
+                <a href="#ch3">Ch. 3: Recherche</a>
+                <a href="#ch4">Ch. 4: Statistiques</a>
+                <a href="#ch5">Ch. 5: Calculs & Dates</a>
+                <a href="#ch6">Ch. 6: Validation</a>
+                <a href="#ch7">Ch. 7: TCD</a>
+                <a href="#ch8">Ch. 8: TCD Avancé</a>
+                <a href="#ch9">Ch. 9: Graphiques</a>
+                <a href="#ch10">Ch. 10: Études de Cas</a>
+            </div>
+        </nav>
+
+        <div class="content">
+            <!-- Chapitre 1 -->
+            <section id="ch1" class="chapter">
+                <h2>Chapitre 1 : Introduction et rappels</h2>
+                
+                <div class="info-box">
+                    <strong>🎯 Objectifs :</strong>
+                    <ul>
+                        <li>Structurer efficacement vos données dans Excel</li>
+                        <li>Maîtriser les références absolues, relatives et mixtes</li>
+                        <li>Créer et gérer des plages nommées</li>
+                    </ul>
+                </div>
+
+                <h3>Organisation des données</h3>
+                <p>Excel repose sur trois niveaux hiérarchiques :</p>
+                <ul>
+                    <li><span class="highlight">Classeur</span> : Fichier Excel (.xlsx ou .xlsm)</li>
+                    <li><span class="highlight">Feuille</span> : Onglet dans un classeur</li>
+                    <li><span class="highlight">Cellule</span> : Intersection ligne/colonne (ex: A1)</li>
+                </ul>
+
+                <div class="tip">
+                    <div>
+                        <strong>Raccourcis essentiels :</strong><br>
+                        • Ctrl + N : Nouveau classeur<br>
+                        • Ctrl + ; : Insérer la date<br>
+                        • Ctrl + : : Insérer l'heure<br>
+                        • Alt + H + O + R : Renommer une feuille
+                    </div>
+                </div>
+
+                <h3>Références de cellules</h3>
+                <table>
+                    <tr>
+                        <th>Type</th>
+                        <th>Syntaxe</th>
+                        <th>Comportement</th>
+                        <th>Exemple</th>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-blue">Relative</span></td>
+                        <td>A1</td>
+                        <td>S'ajuste lors de la copie</td>
+                        <td>=A1*2</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-green">Absolue</span></td>
+                        <td>$A$1</td>
+                        <td>Reste fixe</td>
+                        <td>=$A$1*B1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-orange">Mixte</span></td>
+                        <td>A$1 ou $A1</td>
+                        <td>Une partie fixe</td>
+                        <td>=A$1*B1</td>
+                    </tr>
+                </table>
+
+                <div class="tip">
+                    Appuyez sur <strong>F4</strong> pour basculer entre les types de références lors de la saisie d'une formule.
+                </div>
+
+                <h3>Plages nommées</h3>
+                <p>Les plages nommées rendent vos formules plus lisibles et réduisent les erreurs.</p>
+                
+                <div class="code-block">
+<strong>Avant :</strong> =SOMME(B2:B100)
+<strong>Après :</strong>  =SOMME(Ventes)
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Avantages :</strong>
+                    <ul>
+                        <li>Formules plus claires et maintenables</li>
+                        <li>Réduction des erreurs de référence</li>
+                        <li>Facilite la documentation</li>
+                    </ul>
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercice pratique</h4>
+                    <p><strong>Objectif :</strong> Calculer des montants convertis avec un taux de change</p>
+                    <ol>
+                        <li>Créez des montants en euros (colonne A)</li>
+                        <li>Placez le taux de change (ex: 1,10) en cellule C1</li>
+                        <li>Utilisez la formule : <code class="formula">=A2*$C$1</code></li>
+                        <li>Copiez vers le bas</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Chapitre 2 -->
+            <section id="ch2" class="chapter">
+                <h2>Chapitre 2 : Fonctions conditionnelles et logiques</h2>
+                
+                <h3>La fonction SI</h3>
+                <div class="formula">
+=SI(test_logique; valeur_si_vrai; valeur_si_faux)
+                </div>
+
+                <p><strong>Exemple simple :</strong> Attribution d'une mention selon une note</p>
+                <div class="code-block">
+=SI(A2>=10; "Réussi"; "Échoué")
+                </div>
+
+                <h3>SI imbriquée</h3>
+                <p>Pour gérer plusieurs conditions successives :</p>
+                <div class="formula">
+=SI(A2>=16; "Très bien"; SI(A2>=14; "Bien"; SI(A2>=12; "Assez bien"; "Passable")))
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Attention :</strong> Limitez les imbrications à 3-4 niveaux. Pour des cas plus complexes, utilisez <strong>SI.CONDITIONS</strong> (Excel 365).
+                </div>
+
+                <h3>Fonctions ET et OU</h3>
+                <table>
+                    <tr>
+                        <th>Fonction</th>
+                        <th>Logique</th>
+                        <th>Exemple</th>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-blue">ET</span></td>
+                        <td>Toutes les conditions vraies</td>
+                        <td>=ET(B2>0; C2<50)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-green">OU</span></td>
+                        <td>Au moins une condition vraie</td>
+                        <td>=OU(C2>100; D2="Oui")</td>
+                    </tr>
+                </table>
+
+                <h3>Gestion des erreurs avec SIERREUR</h3>
+                <div class="formula">
+=SIERREUR(valeur; valeur_si_erreur)
+                </div>
+
+                <p><strong>Cas d'usage :</strong> Éviter l'affichage de #DIV/0! lors d'une division par zéro</p>
+                <div class="code-block">
+=SIERREUR((C2-B2)/B2; "N/A")
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercice : Système de bonus</h4>
+                    <p><strong>Règles :</strong></p>
+                    <ul>
+                        <li>Bonus 10% si ancienneté ≥ 5 ans ET objectifs atteints</li>
+                        <li>Bonus 5% si ancienneté ≥ 3 ans OU objectifs atteints</li>
+                        <li>Pas de bonus sinon</li>
+                    </ul>
+                    <div class="formula">
+=SI(ET(A2>=5; B2="Oui"); 10%; SI(OU(A2>=3; B2="Oui"); 5%; 0%))
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapitre 3 -->
+            <section id="ch3" class="chapter">
+                <h2>Chapitre 3 : Fonctions de recherche et de référence</h2>
+                
+                <h3>RECHERCHEV</h3>
+                <div class="formula">
+=RECHERCHEV(valeur_recherchée; tableau_matrice; numéro_colonne; [valeur_proche])
+                </div>
+
+                <div class="info-box">
+                    <strong>Points clés :</strong>
+                    <ul>
+                        <li>La valeur recherchée doit être dans la <strong>première colonne</strong></li>
+                        <li>Utilisez <strong>FAUX</strong> pour une correspondance exacte</li>
+                        <li>Le numéro de colonne compte à partir de 1</li>
+                    </ul>
+                </div>
+
+                <h3>INDEX + EQUIV : La combinaison puissante</h3>
+                <p>Plus flexible que RECHERCHEV car la valeur peut être dans n'importe quelle colonne.</p>
+
+                <div class="code-block">
+<strong>EQUIV :</strong> Trouve la position
+=EQUIV("Souris"; B2:B10; 0)
+
+<strong>INDEX :</strong> Extrait la valeur
+=INDEX(C2:C10; 2)
+
+<strong>Combinaison :</strong>
+=INDEX(C2:C10; EQUIV("Souris"; B2:B10; 0))
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Avantages INDEX+EQUIV :</strong>
+                    <ul>
+                        <li>Recherche dans n'importe quelle direction</li>
+                        <li>Plus rapide sur de grands ensembles</li>
+                        <li>Pas de limitation de position de colonne</li>
+                    </ul>
+                </div>
+
+                <h3>RECHERCHEX (Excel 365+)</h3>
+                <p>La fonction moderne qui simplifie tout :</p>
+                <div class="formula">
+=RECHERCHEX(valeur; plage_recherche; plage_résultat; [si_non_trouvé])
+                </div>
+
+                <div class="tip">
+                    RECHERCHEX gère nativement les erreurs avec le paramètre <code>si_non_trouvé</code>. Plus besoin de SIERREUR !
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercice : Recherche multi-critères</h4>
+                    <p>Trouvez le prix d'un produit selon sa couleur :</p>
+                    <ol>
+                        <li>Créez une colonne auxiliaire : =B2&"|"&C2</li>
+                        <li>Utilisez INDEX+EQUIV sur cette colonne</li>
+                    </ol>
+                    <div class="formula">
+=INDEX(D2:D10; EQUIV("Clavier|Noir"; E2:E10; 0))
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapitre 4 -->
+            <section id="ch4" class="chapter">
+                <h2>Chapitre 4 : Fonctions statistiques avancées</h2>
+                
+                <h3>SOMME.SI et SOMME.SI.ENS</h3>
+                
+                <table>
+                    <tr>
+                        <th>Fonction</th>
+                        <th>Nombre de critères</th>
+                        <th>Syntaxe</th>
+                    </tr>
+                    <tr>
+                        <td>SOMME.SI</td>
+                        <td>1 seul</td>
+                        <td>=SOMME.SI(plage; critère; [plage_somme])</td>
+                    </tr>
+                    <tr>
+                        <td>SOMME.SI.ENS</td>
+                        <td>Multiples</td>
+                        <td>=SOMME.SI.ENS(plage_somme; plage1; critère1; ...)</td>
+                    </tr>
+                </table>
+
+                <div class="code-block">
+<strong>Un critère :</strong>
+=SOMME.SI(B2:B100; "Paris"; C2:C100)
+
+<strong>Plusieurs critères :</strong>
+=SOMME.SI.ENS(D2:D100; B2:B100; "Paris"; C2:C100; ">1000")
+                </div>
+
+                <h3>La puissance de SOMMEPROD</h3>
+                <p>SOMMEPROD est l'outil ultime pour les calculs conditionnels complexes.</p>
+
+                <div class="formula">
+=SOMMEPROD(tableau1; [tableau2]; ...)
+                </div>
+
+                <p><strong>Avec conditions logiques :</strong></p>
+                <div class="code-block">
+<strong>Somme avec une condition :</strong>
+=SOMMEPROD((B2:B100="Alice") * C2:C100)
+
+<strong>Somme avec OU logique :</strong>
+=SOMMEPROD(C2:C100; --((B2:B100="Alice") + (B2:B100="Bob")))
+
+<strong>Comptage conditionnel :</strong>
+=SOMMEPROD(--(C2:C100>=100); --(C2:C100<=200))
+                </div>
+
+                <div class="tip">
+                    Le double tiret <code>--</code> convertit VRAI/FAUX en 1/0. C'est la clé pour utiliser des conditions logiques dans SOMMEPROD !
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercice : Analyse multi-critères</h4>
+                    <p>Calculez le total des ventes pour les produits "Clavier" OU "Écran" avec montants > 100€</p>
+                    <div class="formula">
+=SOMMEPROD(C2:C100; --((B2:B100="Clavier") + (B2:B100="Écran")); --(C2:C100>100))
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapitre 5 -->
+            <section id="ch5" class="chapter">
+                <h2>Chapitre 5 : Fonctions de calcul et de date</h2>
+                
+                <h3>Fonctions mathématiques avancées</h3>
+                
+                <table>
+                    <tr>
+                        <th>Fonction</th>
+                        <th>Syntaxe</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>PUISSANCE</td>
+                        <td>=PUISSANCE(nombre; puissance)</td>
+                        <td>Calcule une puissance (ex: 3^4 = 81)</td>
+                    </tr>
+                    <tr>
+                        <td>ARRONDI</td>
+                        <td>=ARRONDI(nombre; nb_chiffres)</td>
+                        <td>Arrondi classique</td>
+                    </tr>
+                    <tr>
+                        <td>ARRONDI.INF</td>
+                        <td>=ARRONDI.INF(nombre; nb_chiffres)</td>
+                        <td>Arrondi vers le bas</td>
+                    </tr>
+                    <tr>
+                        <td>ARRONDI.SUP</td>
+                        <td>=ARRONDI.SUP(nombre; nb_chiffres)</td>
+                        <td>Arrondi vers le haut</td>
+                    </tr>
+                    <tr>
+                        <td>ENT</td>
+                        <td>=ENT(nombre)</td>
+                        <td>Partie entière (arrondi vers le bas)</td>
+                    </tr>
+                    <tr>
+                        <td>MOD</td>
+                        <td>=MOD(nombre; diviseur)</td>
+                        <td>Reste d'une division</td>
+                    </tr>
+                </table>
+
+                <h3>Fonctions de date et d'heure</h3>
+                
+                <table>
+                    <tr>
+                        <th>Fonction</th>
+                        <th>Description</th>
+                        <th>Exemple</th>
+                    </tr>
+                    <tr>
+                        <td>AUJOURDHUI</td>
+                        <td>Date du jour</td>
+                        <td>=AUJOURDHUI() → 25/09/2025</td>
+                    </tr>
+                    <tr>
+                        <td>MAINTENANT</td>
+                        <td>Date + heure actuelle</td>
+                        <td>=MAINTENANT() → 25/09/2025 14:30</td>
+                    </tr>
+                    <tr>
+                        <td>MOIS</td>
+                        <td>Extrait le mois d'une date</td>
+                        <td>=MOIS("15/03/2025") → 3</td>
+                    </tr>
+                    <tr>
+                        <td>JOUR</td>
+                        <td>Extrait le jour</td>
+                        <td>=JOUR("15/03/2025") → 15</td>
+                    </tr>
+                    <tr>
+                        <td>ANNEE</td>
+                        <td>Extrait l'année</td>
+                        <td>=ANNEE("15/03/2025") → 2025</td>
+                    </tr>
+                </table>
+
+                <h3>Fonction DATEDIF</h3>
+                <div class="formula">
+=DATEDIF(date_début; date_fin; unité)
+                </div>
+
+                <p><strong>Unités possibles :</strong></p>
+                <ul>
+                    <li>"d" : Jours</li>
+                    <li>"m" : Mois</li>
+                    <li>"y" : Années</li>
+                </ul>
+
+                <div class="exercise">
+                    <h4>Exercice : Calcul d'âge et majorité</h4>
+                    <p><strong>Objectif :</strong> Calculer l'âge et déterminer si une personne est majeure</p>
+                    <div class="code-block">
+<strong>Âge :</strong> =DATEDIF(B2; AUJOURDHUI(); "y")
+<strong>Majorité :</strong> =SI(DATEDIF(B2; AUJOURDHUI(); "y")>=18; "Majeur"; "Mineur")
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapitre 6 -->
+            <section id="ch6" class="chapter">
+                <h2>Chapitre 6 : Validation et contrôle des données</h2>
+                
+                <h3>Types de règles de validation</h3>
+                
+                <table>
+                    <tr>
+                        <th>Type</th>
+                        <th>Exemple</th>
+                        <th>Message d'erreur</th>
+                    </tr>
+                    <tr>
+                        <td>Nombre entier</td>
+                        <td>≥10 et ≤100</td>
+                        <td>"Valeur entre 10 et 100"</td>
+                    </tr>
+                    <tr>
+                        <td>Décimal</td>
+                        <td>>0</td>
+                        <td>"Valeur positive requise"</td>
+                    </tr>
+                    <tr>
+                        <td>Date</td>
+                        <td>≥AUJOURDHUI()</td>
+                        <td>"Date future uniquement"</td>
+                    </tr>
+                    <tr>
+                        <td>Texte</td>
+                        <td>Longueur ≤20</td>
+                        <td>"Max 20 caractères"</td>
+                    </tr>
+                    <tr>
+                        <td>Liste</td>
+                        <td>"Oui,Non,Peut-être"</td>
+                        <td>"Choisir dans la liste"</td>
+                    </tr>
+                    <tr>
+                        <td>Personnalisée</td>
+                        <td>=ET(B2>0; B2<100)</td>
+                        <td>"Valeur invalide"</td>
+                    </tr>
+                </table>
+
+                <h3>Listes déroulantes dynamiques</h3>
+                <p>Créer des listes déroulantes qui dépendent d'une autre sélection :</p>
+                
+                <div class="code-block">
+<strong>Étape 1 :</strong> Créer des plages nommées pour chaque catégorie
+<strong>Étape 2 :</strong> Utiliser INDIRECT dans la validation
+=INDIRECT(A2 & "_Produits")
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercice : Validation d'un bon de commande</h4>
+                    <p><strong>Objectif :</strong> Créer un formulaire de commande avec validation</p>
+                    <ul>
+                        <li>Produit : Liste déroulante ("Clavier", "Écran", "Souris")</li>
+                        <li>Quantité : Entier entre 1 et 10</li>
+                        <li>Prix unitaire : Décimal > 0</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Chapitre 7 -->
+            <section id="ch7" class="chapter">
+                <h2>Chapitre 7 : Tableaux croisés dynamiques (TCD)</h2>
+                
+                <div class="info-box">
+                    <strong>🎯 Quand utiliser un TCD ?</strong>
+                    <ul>
+                        <li>Pour <strong>résumer</strong> des données (ventes par région, par produit)</li>
+                        <li>Pour <strong>comparer</strong> des catégories (performance mensuelle)</li>
+                        <li>Pour <strong>explorer</strong> des tendances sans modifier les données sources</li>
+                    </ul>
+                </div>
+
+                <h3>Structure d'un TCD</h3>
+                
+                <table>
+                    <tr>
+                        <th>Zone</th>
+                        <th>Rôle</th>
+                        <th>Exemple</th>
+                    </tr>
+                    <tr>
+                        <td>Lignes</td>
+                        <td>Catégories à analyser</td>
+                        <td>Région, Produit</td>
+                    </tr>
+                    <tr>
+                        <td>Colonnes</td>
+                        <td>Sous-catégories</td>
+                        <td>Trimestre, Mois</td>
+                    </tr>
+                    <tr>
+                        <td>Valeurs</td>
+                        <td>Calculs à effectuer</td>
+                        <td>SOMME des ventes, MOYENNE</td>
+                    </tr>
+                    <tr>
+                        <td>Filtres</td>
+                        <td>Critères globaux</td>
+                        <td>Année, Pays</td>
+                    </tr>
+                </table>
+
+                <div class="tip">
+                    <strong>Raccourci :</strong> Alt + N + V pour insérer rapidement un TCD
+                </div>
+
+                <h3>Mise en forme conditionnelle dans les TCD</h3>
+                <p>Appliquez des règles de mise en forme pour mettre en évidence des données importantes :</p>
+                
+                <ul>
+                    <li>Colorier en rouge les ventes < 100 €</li>
+                    <li>Mettre en gras les valeurs > 1000 €</li>
+                    <li>Utiliser des barres de données pour visualiser les proportions</li>
+                </ul>
+
+                <div class="exercise">
+                    <h4>Exercice : Analyse des dépenses par département</h4>
+                    <p><strong>Objectif :</strong> Créer un TCD pour analyser les dépenses</p>
+                    <ol>
+                        <li>Lignes : Département</li>
+                        <li>Colonnes : Mois</li>
+                        <li>Valeurs : SOMME de Montant</li>
+                        <li>Ajouter un filtre pour l'année</li>
+                        <li>Mettre en forme les dépenses > 10 000 € en rouge</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Chapitre 8 -->
+            <section id="ch8" class="chapter">
+                <h2>Chapitre 8 : Analyse avancée avec TCD</h2>
+                
+                <h3>Segments (Slicers)</h3>
+                <p>Filtres visuels et interactifs pour les TCD :</p>
+                
+                <div class="code-block">
+<strong>Ajout :</strong> Analyse > Insérer un segment
+<strong>Avantages :</strong> Filtrage visuel, connexion à plusieurs TCD
+                </div>
+
+                <h3>Chronologies (Timelines)</h3>
+                <p>Filtrer les données par périodes (années, mois, jours) :</p>
+                
+                <div class="code-block">
+<strong>Prérequis :</strong> Champ de date dans le TCD
+<strong>Ajout :</strong> Analyse > Insérer une chronologie
+                </div>
+
+                <h3>Champs calculés</h3>
+                <p>Ajouter des colonnes calculées directement dans le TCD :</p>
+                
+                <div class="formula">
+= 'Montant' * 0.2  // Calcule 20% de marge
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercice : Analyse des retards de livraison</h4>
+                    <p><strong>Objectif :</strong> Créer un TCD avec segments et champs calculés</p>
+                    <ul>
+                        <li>Calculer le nombre de retards par fournisseur</li>
+                        <li>Ajouter un segment pour filtrer par région</li>
+                        <li>Créer un champ calculé pour le % de retards</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Chapitre 9 -->
+            <section id="ch9" class="chapter">
+                <h2>Chapitre 9 : Graphiques avancés et dynamiques</h2>
+                
+                <h3>Graphiques croisés dynamiques</h3>
+                <p>Créer des graphiques basés sur des TCD :</p>
+                
+                <div class="code-block">
+<strong>Création :</strong> Sélectionner le TCD > Analyse > Graphique croisé dynamique
+<strong>Types :</strong> Histogramme, Courbes, Secteurs, etc.
+                </div>
+
+                <h3>Graphiques combinés</h3>
+                <p>Afficher deux types de données sur un même graphique :</p>
+                
+                <div class="code-block">
+<strong>Exemple :</strong> Ventes mensuelles (colonnes) + moyenne mobile (ligne)
+<strong>Création :</strong> Insertion > Graphique combiné
+                </div>
+
+                <h3>Indicateurs visuels (KPI)</h3>
+                <p>Créer des indicateurs de performance visuels :</p>
+                
+                <ul>
+                    <li><strong>Jauges :</strong> Graphiques en forme de speedomètre</li>
+                    <li><strong>Feux tricolores :</strong> Rouge/orange/vert selon les seuils</li>
+                    <li><strong>Cartes thermiques :</strong> Couleurs par seuil</li>
+                </ul>
+
+                <div class="exercise">
+                    <h4>Exercice : Tableau de bord avec KPI</h4>
+                    <p><strong>Objectif :</strong> Créer un tableau de bord commercial</p>
+                    <ul>
+                        <li>Histogramme : Ventes par région</li>
+                        <li>Courbes : Évolution mensuelle vs objectif</li>
+                        <li>Camembert : Répartition par produit</li>
+                        <li>Jauge : % d'objectif global</li>
+                        <li>Segments : Filtrage par année/région</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Chapitre 10 -->
+            <section id="ch10" class="chapter">
+                <h2>Chapitre 10 : Études de cas et mise en pratique</h2>
+                
+                <h3>Analyse complète d'une base de données e-commerce</h3>
+                <p><strong>Objectifs :</strong></p>
+                
+                <ol>
+                    <li>Nettoyer les données (doublons, formats)</li>
+                    <li>Ajouter des colonnes calculées (montant total, catégorie client)</li>
+                    <li>Analyser avec des TCD (ventes par région, top produits)</li>
+                    <li>Recherches avancées avec RECHERCHEX</li>
+                </ol>
+
+                <h3>Construction d'un TCD avec calculs personnalisés</h3>
+                <p><strong>Cas pratique :</strong> Suivi budgétaire</p>
+                
+                <div class="code-block">
+<strong>Champs calculés :</strong>
+Écart : = Réel - Prévisionnel
+% Écart : = Écart / Prévisionnel
+
+<strong>Mise en forme :</strong>
+Rouge si écart < -10%, Vert si écart > 10%
+                </div>
+
+                <h3>Bonnes pratiques en entreprise</h3>
+                
+                <div class="success-box">
+                    <strong>✅ Checklist avant envoi d'un rapport :</strong>
+                    <ul>
+                        <li>Données à jour (actualisez les TCD avec Alt + F5)</li>
+                        <li>Formules vérifiées (Formules > Vérification des erreurs)</li>
+                        <li>Graphiques et KPI clairs (titres, légendes, unités)</li>
+                        <li>Fichier protégé si nécessaire</li>
+                    </ul>
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercice de synthèse : Reporting mensuel automatisé</h4>
+                    <p><strong>Objectif :</strong> Créer un rapport comparatif 2024 vs 2025</p>
+                    <ol>
+                        <li>TCD comparatif avec croissance en %</li>
+                        <li>Graphique dynamique avec segment "Région"</li>
+                        <li>Export automatique en PDF avec date</li>
+                    </ol>
+                </div>
+            </section>
+        </div>
+
+        <div class="footer">
+            <p>Excel Avancé - Guide Complet | Formation complète pour maîtriser Excel</p>
+            <p>© 2025 - Tous droits réservés</p>
+        </div>
+    </div>
+
+    <div class="scroll-top" id="scrollTop">↑</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
